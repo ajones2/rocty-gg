@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#070c14" />
   <title>Tau Completion Checklist — Warframe Update 45 | Rocty.gg</title>
-  <meta name="description" content="Track every mod, Warframe Augment, and Arcane added in Warframe Update 45: Tau. Max-rank effects, acquisition sources, current drop rates, rank tracking, and local progress saving on Rocty.gg." />
+  <meta name="description" content="Track every mod, Warframe Augment, and Arcane added in Warframe Update 45: Tau. Max-rank effects, acquisition sources, current drop rates, optional rank tracking, and local progress saving on Rocty.gg." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1522'/%3E%3Cpath d='M32 12v40M16 22h32M21 34l22 14M43 34L21 48' fill='none' stroke='%23f1c56f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/checklist.css" />
 </head>
@@ -145,7 +145,7 @@
           <span class="eyebrow">The checklist</span>
           <h2 id="collectionTitle">46 additions. <em>One clean sweep.</em></h2>
         </div>
-        <p>Check items off as you collect them, set each one's current rank, and filter down to what is left. Everything saves automatically in this browser.</p>
+        <p>Check items off as you collect them and filter down to what is left. Everything saves automatically in this browser.</p>
       </div>
 
       <div class="controls" role="search" aria-label="Filter checklist">
@@ -168,7 +168,10 @@
 
       <div class="status-row">
         <p class="result-summary" id="resultSummary" aria-live="polite">Showing all 46 items.</p>
-        <span class="save-state" id="saveState"><span class="live-dot" aria-hidden="true"></span><span id="saveStateText">Progress saves locally</span></span>
+        <div class="status-tools">
+          <button class="rank-toggle" id="rankToggle" type="button" aria-pressed="false"><span class="rank-switch" aria-hidden="true"></span>Show ranks</button>
+          <span class="save-state" id="saveState"><span class="live-dot" aria-hidden="true"></span><span id="saveStateText">Progress saves locally</span></span>
+        </div>
       </div>
 
       <div class="complete-banner" id="completeBanner" hidden>
