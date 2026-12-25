@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070c14" />
+  <title>Tau Completion Checklist — Warframe Update 45 | Rocty.gg</title>
+  <meta name="description" content="Track every mod, Warframe Augment, and Arcane added in Warframe Update 45: Tau. Max-rank effects, acquisition sources, current drop rates, rank tracking, and local progress saving on Rocty.gg." />
+  <link rel="canonical" href="https://rocty.gg/warframe/tau-completion-checklist/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1522'/%3E%3Cpath d='M32 12v40M16 22h32M21 34l22 14M43 34L21 48' fill='none' stroke='%23f1c56f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/checklist.css" />
+</head>
+<body>
+  <a class="skip-link" href="#collection">Skip to checklist</a>
+
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.4 4.4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6 6M4 20l6-6M10 20H4v-6"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.2"/><path d="M3.5 3.5v4.7h4.7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.8 7-11.5A7 7 0 1 0 5 9.5C5 15.2 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8L2.5 17.2A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  </svg>
+
+  <!-- Sticky top bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top" aria-label="Tau Completion Checklist — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 7h14M7.5 11l9 6M16.5 11l-9 6"/></svg>
+        </span>
+        <span class="brand-text"><strong>Tau</strong><span>Checklist</span></span>
+      </a>
+
+      <div class="topbar-progress" id="topbarProgress" role="progressbar" aria-label="Overall collection progress" aria-valuemin="0" aria-valuemax="46" aria-valuenow="0">
+        <div class="tp-row">
+          <span class="tp-label">Collection progress</span>
+          <span class="tp-value" aria-live="polite"><span id="topCount">0</span> / <span id="topTotal">46</span></span>
+        </div>
+        <div class="tp-track"><span class="tp-fill" id="topFill"></span></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="tb-btn" id="expandAll" type="button" title="Expand all sets" aria-label="Expand all sets">
+          <svg class="ic" aria-hidden="true"><use href="#i-expand"></use></svg><span>Expand</span>
+        </button>
+        <button class="tb-btn" id="collapseAll" type="button" title="Collapse all sets" aria-label="Collapse all sets">
+          <svg class="ic" aria-hidden="true"><use href="#i-collapse"></use></svg><span>Collapse</span>
+        </button>
+        <button class="tb-btn is-danger" id="resetBtn" type="button" title="Reset all progress" aria-label="Reset all progress">
+          <svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg><span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <nav class="crumb shell" aria-label="Breadcrumb">
+      <a href="../../">Rocty.gg</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <a href="../../checklists/">Checklists</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span aria-current="page">Warframe · Tau</span>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-art" role="img" aria-label="Warframe Update 45: Tau key art"></div>
+      <div class="hero-badge"><span class="live-dot" aria-hidden="true"></span>Verified <b>Dec 25, 2026</b></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Warframe · Update 45 · Tau System</span>
+          <h1 class="hero-title" id="pageTitle">
+            <span class="tau-word">Tau</span>
+            <span class="rest-word">Completion Checklist</span>
+          </h1>
+          <p class="hero-lede">All <strong>29 mods</strong>, <strong>4 Warframe Augments</strong>, and <strong>13 Arcanes</strong> from the Tau update — with max-rank effects, real acquisition sources, and current drop rates. Tick them off as you go; progress saves on this device.</p>
+          <div class="hero-stats" aria-label="Update 45 additions at a glance">
+            <div class="hero-stat"><strong>29</strong><span>Mods</span></div>
+            <div class="hero-stat"><strong>4</strong><span>Augments</span></div>
+            <div class="hero-stat"><strong>13</strong><span>Arcanes</span></div>
+            <div class="hero-stat is-total"><strong>46</strong><span>Total</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide cross-check -->
+    <details class="crosscheck shell" id="crosscheck">
+      <summary>
+        <span class="cc-icon" aria-hidden="true"><svg class="ic"><use href="#i-info"></use></svg></span>
+        <span class="cc-head">
+          <span class="cc-kicker">Guide cross-check</span>
+          <span class="cc-title">What changed since the Into Indie Games guide</span>
+        </span>
+        <span class="cc-count">5 notes</span>
+        <span class="cc-chevron" aria-hidden="true"><svg class="ic"><use href="#i-chevron"></use></svg></span>
+      </summary>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <article class="cc-note">
+            <div class="cc-note-top"><span class="cc-num">01</span><span class="cc-tag">Hotfix 45.0.4</span></div>
+            <h3>Drop rates moved up</h3>
+            <p>The guide captured its drop tables on Dec 10, before Hotfix 45.0.4. DE raised the Fornax and Sump rates used here: Sensate Rounds moved from about <b>0.13%</b> to <b>0.157%</b> per kill, and each Caustic mod from <b>0.43%</b> to <b>0.857%</b>. With Steel Path and a Mod Drop Chance Booster both active, a Caustic mod is now about <b>2.57%</b>, not 1.29%.</p>
+          </article>
+          <article class="cc-note">
+            <div class="cc-note-top"><span class="cc-num">02</span><span class="cc-tag">Hotfix 45.0.2</span></div>
+            <h3>Every Caustic mod was renamed</h3>
+            <p>To avoid clashes with existing mods, DE renamed all seven: Caustic Trigger became <b>Induction</b>, Ravage became <b>Ruinate</b>, Scope became <b>Fortuity</b>, Reach became <b>Span</b>, Furor became <b>Bloodlust</b>, Edge became <b>Severity</b>, and Ammo Chain became <b>Barillet</b>. Each card lists its former name.</p>
+          </article>
+          <article class="cc-note">
+            <div class="cc-note-top"><span class="cc-num">03</span><span class="cc-tag">Hotfix 45.0.4</span></div>
+            <h3>Shotgun Chipflip was rebuilt</h3>
+            <p>The guide explains the launch version: Weak Point hits with three pellets gave <b>+200% Non-Weak Point Status Chance</b> for 4s, and body hits gave <b>+200% Weak Point Damage</b> for 4s. At max rank today, 3-pellet Weak Point hits grant +150% Critical Chance for 5s, while 3-pellet non-Weak Point hits grant +150% Critical Hit Damage for 5s.</p>
+          </article>
+          <article class="cc-note">
+            <div class="cc-note-top"><span class="cc-num">04</span><span class="cc-tag">Wiki cross-check</span></div>
+            <h3>Kuva Bailiff is still the faster Evasive Recovery farm</h3>
+            <p>The guide's <b>~0.92%</b> per-kill estimate checks out in DE's official PC drop tables (3% Mod Drop Chance × 30.56% item chance). The wiki page's enemy table currently lists only the three Drowners, so Evasive Recovery's card carries the drop-table source and notes the gap.</p>
+          </article>
+          <article class="cc-note">
+            <div class="cc-note-top"><span class="cc-num">05</span><span class="cc-tag">Classification</span></div>
+            <h3>Point Attraction is a Shotgun mod</h3>
+            <p>The guide's Weak Point table labels Point Attraction as <b>Utility</b>; the official wiki classifies it as a <b>Shotgun</b> mod. Its effect — Weak Point hits apply Void Status for 2s — and its drop pool across the four aerial Drowners are unchanged.</p>
+          </article>
+        </div>
+        <p class="cc-foot">Bottom line: use the guide for the item list and effects, and the rates on these cards for farming. Sources: <a href="https://intoindiegames.com/walkthroughs/tips-tricks/warframe-tau-guide-all-29-new-mods-13-arcanes-4-augments-and-best-farms/" target="_blank" rel="noopener">Into Indie Games</a> · <a href="https://wiki.warframe.com/w/Update_45:_Tau" target="_blank" rel="noopener">WARFRAME Wiki</a> · <a href="https://www.warframe.com/droptables" target="_blank" rel="noopener">DE PC drop tables</a></p>
+      </div>
+    </details>
+
+    <!-- Collection -->
+    <section class="collection shell" id="collection" aria-labelledby="collectionTitle">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">The checklist</span>
+          <h2 id="collectionTitle">46 additions. <em>One clean sweep.</em></h2>
+        </div>
+        <p>Check items off as you collect them, set each one's current rank, and filter down to what is left. Everything saves automatically in this browser.</p>
+      </div>
+
+      <div class="controls" role="search" aria-label="Filter checklist">
+        <div class="search-box">
+          <svg class="ic search-ic" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input class="search-input" id="searchInput" type="search" maxlength="80" placeholder="Search mods, enemies, effects…" autocomplete="off" spellcheck="false" aria-label="Search checklist" />
+          <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter by status or type">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span class="fcount" data-count="all">46</span></button>
+          <button class="filter" type="button" data-filter="missing" aria-pressed="false">Missing <span class="fcount" data-count="missing">46</span></button>
+          <button class="filter" type="button" data-filter="acquired" aria-pressed="false">Acquired <span class="fcount" data-count="acquired">0</span></button>
+          <span class="filter-sep" aria-hidden="true"></span>
+          <button class="filter" type="button" data-filter="mod" aria-pressed="false"><span class="fdot" aria-hidden="true"></span>Mods <span class="fcount" data-count="mod">29</span></button>
+          <button class="filter" type="button" data-filter="augment" aria-pressed="false"><span class="fdot" aria-hidden="true"></span>Augments <span class="fcount" data-count="augment">4</span></button>
+          <button class="filter" type="button" data-filter="arcane" aria-pressed="false"><span class="fdot" aria-hidden="true"></span>Arcanes <span class="fcount" data-count="arcane">13</span></button>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <p class="result-summary" id="resultSummary" aria-live="polite">Showing all 46 items.</p>
+        <span class="save-state" id="saveState"><span class="live-dot" aria-hidden="true"></span><span id="saveStateText">Progress saves locally</span></span>
+      </div>
+
+      <div class="complete-banner" id="completeBanner" hidden>
+        <span class="cb-icon" aria-hidden="true"><svg class="ic"><use href="#i-check"></use></svg></span>
+        <div>
+          <h3>Tau collection complete.</h3>
+          <p>All 29 mods, 4 Augments, and 13 Arcanes are marked as acquired. Excellent work, Tenno.</p>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="empty" style="margin-bottom: 14px">
+          <h3>JavaScript is required</h3>
+          <p>This checklist renders all 46 items and saves your progress in this browser. Please enable JavaScript to use it.</p>
+        </div>
+      </noscript>
+
+      <div class="sets" id="sets"></div>
+
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-icon" aria-hidden="true"><svg class="ic"><use href="#i-search"></use></svg></div>
+        <h3 id="emptyTitle">Nothing matches those filters</h3>
+        <p id="emptyText">Try a different search term or clear the filters to see all 46 items.</p>
+        <button type="button" id="emptyReset">Show all items</button>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources shell" id="sources" aria-labelledby="sourcesTitle">
+      <div class="sources-head">
+        <span class="eyebrow">Sources &amp; method</span>
+        <h2 id="sourcesTitle">Cross-checked, not copied.</h2>
+        <p>The Into Indie Games guide supplied the complete 46-item list. Names, max-rank effects, sources, and rates were then checked against the official WARFRAME Wiki and Digital Extremes' published PC drop tables, current through Hotfix 45.0.5.1.</p>
+      </div>
+
+      <div class="source-grid">
+        <a class="source-card" href="https://intoindiegames.com/walkthroughs/tips-tricks/warframe-tau-guide-all-29-new-mods-13-arcanes-4-augments-and-best-farms/" target="_blank" rel="noopener">
+          <span class="source-top"><span class="source-num">01</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          <h3>Into Indie Games</h3>
+          <p>The original 46-item walkthrough: names, categories, max-rank effects, and farming routes across Fornax and Perita.</p>
+          <span class="source-url">intoindiegames.com ↗</span>
+        </a>
+        <a class="source-card" href="https://wiki.warframe.com/w/Update_45:_Tau" target="_blank" rel="noopener">
+          <span class="source-top"><span class="source-num">02</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          <h3>WARFRAME Wiki</h3>
+          <p>Official Digital Extremes wiki: individual item pages, max-rank stats, acquisition tables, notes, and patch history.</p>
+          <span class="source-url">wiki.warframe.com ↗</span>
+        </a>
+        <a class="source-card" href="https://www.warframe.com/droptables" target="_blank" rel="noopener">
+          <span class="source-top"><span class="source-num">03</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          <h3>DE PC Drop Tables</h3>
+          <p>Digital Extremes' official drop list (last updated Dec 16, 2026), used to confirm enemy mod tables and Evasive Recovery on Kuva Bailiff.</p>
+          <span class="source-url">warframe.com/droptables ↗</span>
+        </a>
+        <a class="source-card" href="https://www.warframe.com/en/patch-notes/pc/45-0-5" target="_blank" rel="noopener">
+          <span class="source-top"><span class="source-num">04</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          <h3>Official Patch Notes</h3>
+          <p>Hotfixes 45.0.2 through 45.0.5.1: Caustic renames, drop-rate buffs, the Shotgun Chipflip rework, and bug fixes including Evasive Recovery.</p>
+          <span class="source-url">warframe.com/patch-notes ↗</span>
+        </a>
+      </div>
+
+      <div class="method-note">
+        <span class="mn-icon" aria-hidden="true"><svg class="ic"><use href="#i-info"></use></svg></span>
+        <p><b>How the rates work:</b> per-kill percentages are base values with no Steel Path bonus and no Mod Drop Chance Booster — enemy Mod Drop Chance × item chance. Steel Path and a Mod Drop Chance Booster each add +100% additively (so a 6% Caustic mod drop becomes 18% with both). Expected kills are 1 ÷ per-kill chance: averages, not guarantees. Percentages are rounded for display.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Unofficial fan-made checklist.</strong> WARFRAME and all associated assets © Digital Extremes. Item images come from the WARFRAME Wiki and are bundled locally with this page.</p>
+    <p><a href="../../">Rocty.gg</a> &nbsp;·&nbsp; <a href="../../checklists/">All checklists</a><br>Data verified December 25, 2026 · Current through Hotfix 45.0.5.1<br>Progress is stored only in this browser — no account, no server.</p>
+  </footer>
+
+  <!-- Image lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-panel" id="lightboxPanel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxEffect">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <div class="lightbox-art"><img id="lightboxImg" alt="Selected item artwork" decoding="async" /></div>
+      <div class="lightbox-info">
+        <span class="lightbox-kicker" id="lightboxKicker"></span>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-effect" id="lightboxEffect"></p>
+        <p class="lightbox-source" id="lightboxSource"></p>
+        <a class="lightbox-wiki" id="lightboxWiki" href="https://wiki.warframe.com/w/Update_45:_Tau" target="_blank" rel="noopener">Open wiki page <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset dialog -->
+  <dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetText">
+    <div class="dialog-card">
+      <span class="dialog-icon" aria-hidden="true"><svg class="ic"><use href="#i-alert"></use></svg></span>
+      <h2 id="resetTitle">Reset all progress?</h2>
+      <p id="resetText">This clears every acquired mark and rank on this device. It can't be undone.</p>
+      <div class="dialog-actions">
+        <button class="dlg-btn" id="cancelReset" type="button" autofocus>Keep progress</button>
+        <button class="dlg-btn dlg-confirm" id="confirmReset" type="button">Reset progress</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/checklist-data.js"></script>
+  <script src="assets/checklist.js"></script>
+</body>
+</html>
