@@ -1,6 +1,0 @@
-# Cloudflare Pages redirects
-# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
-
-# Short link: rocty.gg/tau
-/tau /warframe/tau-completion-checklist/ 301
-/tau/ /warframe/tau-completion-checklist/ 301
