@@ -2,6 +2,15 @@
    Tau Completion Checklist — Warframe Update 45
    ========================================================================== */
 
+/* Self-hosted so the pages' font-src 'self' rule allows it. Variable: any weight 200-1000. */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../../../assets/fonts/nunito.woff2") format("woff2");
+}
+
 :root {
   --bg: #070c14;
   --panel: #0e1827;
@@ -16,7 +25,7 @@
   --green: #8fe4ae;
   --rose: #ff9f8a;
   --violet: #b9a2ff;
-  --font: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Nunito", "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --shell: min(1272px, calc(100% - clamp(24px, 5vw, 56px)));
 }
 

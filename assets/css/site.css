@@ -4,6 +4,15 @@
    self-contained stylesheet instead of this file.
    ========================================================================== */
 
+/* Self-hosted so the pages' font-src 'self' rule allows it. Variable: any weight 200-1000. */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/nunito.woff2") format("woff2");
+}
+
 :root {
   --bg: #070c14;
   --panel: #0e1827;
@@ -17,7 +26,7 @@
   --violet: #b9a2ff;
   --line: rgba(157, 187, 222, 0.14);
   --line-strong: rgba(176, 203, 234, 0.26);
-  --font: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Nunito", "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --shell: min(1160px, calc(100% - clamp(24px, 5vw, 56px)));
 }
 
