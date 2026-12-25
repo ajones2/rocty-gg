@@ -9,10 +9,8 @@
   const STORAGE_KEY = 'tau-completion-checklist-v1';
   const DROP_TABLES_URL = 'https://www.warframe.com/droptables';
   const KIND_LABELS = { mod: 'Mod', augment: 'Augment', arcane: 'Arcane' };
-  const FILTER_LABELS = {
-    all: 'All', missing: 'Missing', acquired: 'Acquired',
-    mod: 'Mods', augment: 'Augments', arcane: 'Arcanes'
-  };
+  const STATUS_LABELS = { all: 'All', missing: 'Missing', acquired: 'Acquired' };
+  const TYPE_LABELS = { mod: 'Mods', augment: 'Augments', arcane: 'Arcanes' };
 
   const sets = DATA.sets;
   const allItems = [];
@@ -301,12 +299,7 @@
     els.topbarProgress.setAttribute('aria-valuemax', String(total));
     els.topbarProgress.classList.toggle('is-complete', done === total);
 
-    const counts = { all: total, missing: total - done, acquired: done, mod: 0, augment: 0, arcane: 0 };
-    allItems.forEach((item) => { counts[item.kind] += 1; });
-    $$('.fcount').forEach((el) => {
-      const key = el.dataset.count;
-      if (Object.prototype.hasOwnProperty.call(counts, key)) el.textContent = String(counts[key]);
-    });
+    updateFilterCounts();
 
     sets.forEach((set) => {
       const setTotal = set.items.length;
@@ -325,18 +318,33 @@
 
   /* ---------- Search & filters ---------- */
 
-  let currentFilter = 'all';
+  // One status is always on; a type is optional ('' means every type).
+  let statusFilter = 'all';
+  let typeFilter = '';
   let query = '';
 
-  const isFiltering = () => currentFilter !== 'all' || query.trim() !== '';
+  const isFiltering = () => statusFilter !== 'all' || typeFilter !== '' || query.trim() !== '';
+
+  function matchesStatus(item, status) {
+    return status === 'all' || Boolean(state.acquired[item.id]) === (status === 'acquired');
+  }
+
+  function matchesType(item, type) {
+    return type === '' || item.kind === type;
+  }
+
+  // Each count is what that button would show alongside the other group's active filter.
+  function updateFilterCounts() {
+    filterButtons.forEach((button) => {
+      const { status, type } = button.dataset;
+      const count = allItems.filter((item) =>
+        matchesStatus(item, status || statusFilter) && matchesType(item, type || typeFilter)).length;
+      $('.fcount', button).textContent = String(count);
+    });
+  }
 
   function matchesFilter(item) {
-    const acquired = Boolean(state.acquired[item.id]);
-    if (currentFilter === 'missing' && acquired) return false;
-    if (currentFilter === 'acquired' && !acquired) return false;
-    if ((currentFilter === 'mod' || currentFilter === 'augment' || currentFilter === 'arcane') && item.kind !== currentFilter) {
-      return false;
-    }
+    if (!matchesStatus(item, statusFilter) || !matchesType(item, typeFilter)) return false;
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
     return terms.every((term) => item.searchText.includes(term));
   }
@@ -346,7 +354,8 @@
       ? `Showing <strong>${shown}</strong> of ${allItems.length} items`
       : `Showing <strong>all ${allItems.length}</strong> items`;
     const bits = [];
-    if (currentFilter !== 'all') bits.push(esc(FILTER_LABELS[currentFilter]));
+    if (statusFilter !== 'all') bits.push(esc(STATUS_LABELS[statusFilter]));
+    if (typeFilter) bits.push(esc(TYPE_LABELS[typeFilter]));
     const trimmed = query.trim();
     if (trimmed) bits.push(`&ldquo;${esc(trimmed)}&rdquo;`);
     if (bits.length) html += ` &middot; ${bits.join(' &middot; ')}`;
@@ -361,12 +370,12 @@
 
     if (trimmed) {
       title = 'No match for that search';
-      text = `No items match \u201c${trimmed}\u201d with the current filter. Try a mod name, enemy, set, or effect.`;
-    } else if (currentFilter === 'acquired') {
-      title = 'Nothing acquired yet';
+      text = `No items match \u201c${trimmed}\u201d with the current filters. Try a mod name, enemy, set, or effect.`;
+    } else if (statusFilter === 'acquired') {
+      title = typeFilter ? `No ${TYPE_LABELS[typeFilter]} acquired yet` : 'Nothing acquired yet';
       text = 'Mark an item as acquired and it will show up here.';
-    } else if (currentFilter === 'missing') {
-      title = 'Nothing missing — collection complete!';
+    } else if (statusFilter === 'missing') {
+      title = typeFilter ? `No ${TYPE_LABELS[typeFilter]} missing — all acquired!` : 'Nothing missing — collection complete!';
       text = 'Every item in the current view is marked as acquired. Switch to All to review your collection.';
     }
     els.emptyTitle.textContent = title;
@@ -401,14 +410,16 @@
     updateEmptyCopy(shown);
   }
 
-  function setFilter(nextFilter) {
-    if (nextFilter === currentFilter) return;
-    currentFilter = nextFilter;
+  function setFilters(nextStatus, nextType) {
+    statusFilter = nextStatus;
+    typeFilter = nextType;
     filterButtons.forEach((button) => {
-      const active = button.dataset.filter === currentFilter;
+      const { status, type } = button.dataset;
+      const active = status ? status === statusFilter : type === typeFilter;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+    updateFilterCounts();
     applyFilters();
   }
 
@@ -420,13 +431,7 @@
 
   function resetFilters() {
     clearQuery();
-    currentFilter = 'all';
-    filterButtons.forEach((button) => {
-      const active = button.dataset.filter === 'all';
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-    applyFilters();
+    setFilters('all', '');
   }
 
   /* ---------- Acquired & rank actions ---------- */
@@ -576,7 +581,11 @@
   }, true);
 
   filterButtons.forEach((button) => {
-    button.addEventListener('click', () => setFilter(button.dataset.filter));
+    button.addEventListener('click', () => {
+      const { status, type } = button.dataset;
+      if (status) setFilters(status, typeFilter);
+      else setFilters(statusFilter, type === typeFilter ? '' : type); // clicking the active type turns it off
+    });
   });
 
   els.searchInput.addEventListener('input', () => {
