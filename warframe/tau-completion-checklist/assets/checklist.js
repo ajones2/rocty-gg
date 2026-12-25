@@ -70,6 +70,7 @@
     searchInput: $('#searchInput'),
     clearSearch: $('#clearSearch'),
     completeBanner: $('#completeBanner'),
+    rankToggle: $('#rankToggle'),
     saveState: $('#saveState'),
     saveStateText: $('#saveStateText'),
     lightbox: $('#lightbox'),
@@ -92,7 +93,8 @@
   /* ---------- State & storage ---------- */
 
   let storageOK = true;
-  let state = { acquired: {}, ranks: {}, open: {} };
+  // `open` lasts only for this visit: every set starts collapsed on page load.
+  let state = { acquired: {}, ranks: {}, open: {}, showRanks: false };
 
   function loadState() {
     let rawText;
@@ -125,11 +127,7 @@
       }
     });
 
-    if (raw.open && typeof raw.open === 'object') {
-      sets.forEach((set) => {
-        if (raw.open[set.id] === false) state.open[set.id] = false;
-      });
-    }
+    state.showRanks = raw.showRanks === true;
   }
 
   function saveState() {
@@ -139,7 +137,7 @@
         v: 1,
         acquired: state.acquired,
         ranks: state.ranks,
-        open: state.open
+        showRanks: state.showRanks
       }));
     } catch (error) {
       storageOK = false;
@@ -227,7 +225,7 @@
 
   function renderSets() {
     els.sets.innerHTML = sets.map((set) => {
-      const open = state.open[set.id] !== false;
+      const open = state.open[set.id] === true;
       return `<details class="set" data-set="${set.id}" style="--accent:${set.accent}"${open ? ' open' : ''}>
         <summary class="set-summary">
           <span class="set-index" aria-hidden="true">${esc(set.index)}</span>
@@ -394,7 +392,7 @@
       if (filtering) {
         if (setShown > 0) details.open = true;
       } else {
-        details.open = state.open[set.id] !== false;
+        details.open = state.open[set.id] === true;
       }
     });
 
@@ -487,6 +485,11 @@
     maybeCelebrate(previousDone);
   }
 
+  function updateRankVisibility() {
+    els.sets.classList.toggle('show-ranks', state.showRanks);
+    els.rankToggle.setAttribute('aria-pressed', String(state.showRanks));
+  }
+
   function resetProgress() {
     allItems.forEach((item) => {
       delete state.acquired[item.id];
@@ -559,18 +562,17 @@
   });
 
   // "toggle" does not bubble, so listen during the capture phase.
-  // Ignore programmatic syncs (initial render, filter view, reload) that already
-  // match the stored state, so opening the page never writes to localStorage.
+  // Ignore programmatic syncs (initial render, filter view) that already match
+  // the current state.
   els.sets.addEventListener('toggle', (event) => {
     const details = event.target;
     if (!(details instanceof HTMLDetailsElement) || !details.classList.contains('set')) return;
     if (isFiltering()) return;
     const setId = details.dataset.set;
     if (!setId) return;
-    const desired = state.open[setId] !== false;
+    const desired = state.open[setId] === true;
     if (details.open === desired) return;
     state.open[setId] = details.open;
-    saveState();
   }, true);
 
   filterButtons.forEach((button) => {
@@ -602,9 +604,14 @@
   function setAllOpen(open) {
     sets.forEach((set) => { state.open[set.id] = open; });
     $$('details.set', els.sets).forEach((details) => { details.open = open; });
-    saveState();
     showToast(open ? 'All sets expanded.' : 'All sets collapsed.');
   }
+
+  els.rankToggle.addEventListener('click', () => {
+    state.showRanks = !state.showRanks;
+    updateRankVisibility();
+    saveState();
+  });
 
   els.expandAll.addEventListener('click', () => setAllOpen(true));
   els.collapseAll.addEventListener('click', () => setAllOpen(false));
@@ -689,6 +696,7 @@
 
   loadState();
   renderSets();
+  updateRankVisibility();
   updateSaveIndicator();
   updateProgress();
   applyFilters();
