@@ -121,6 +121,20 @@ a { color: inherit; }
 }
 .skip-link:focus { transform: none; }
 
+/* ---------- Black rain (assets/black-rain.js) ---------- */
+
+.black-rain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  z-index: 40; /* over the panels, under the sticky bars and dialogs */
+  pointer-events: none;
+}
+.black-rain-left { left: 0; }
+.black-rain-right { right: 0; }
+@media print { .black-rain { display: none; } }
+
 /* ---------- Top bar ---------- */
 
 .topbar {
