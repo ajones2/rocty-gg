@@ -2,13 +2,16 @@
    A small WebGL shader on two narrow canvases: several depths of fine,
    motion-blurred black streaks, with faint light caught on their edges and
    drifting mist. It sits above the page but never catches clicks.
-   Without WebGL the page simply has no rain. */
+   Without WebGL the page simply has no rain and no switch for it.
+   The "Black rain" switch removes it completely; the choice is remembered. */
 (() => {
   "use strict";
 
   const MAX_BAND = 340; // widest strip, in CSS pixels
+  const STORAGE_KEY = "rocty.tau.blackRain";
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const shell = document.querySelector(".hero");
+  const toggle = document.querySelector("#rainToggle");
   if (!shell) return;
 
   const VERT = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
@@ -106,6 +109,7 @@
       this.canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
       this.canvas.addEventListener("webglcontextrestored", () => { this.setup(); layout(); });
       this.gl = this.canvas.getContext("webgl", { alpha: true, antialias: false, depth: false });
+      this.canvas.hidden = true;
       if (this.setup()) document.body.append(this.canvas);
     }
 
@@ -155,8 +159,11 @@
   let raf = 0;
   let last = 0;
   let clock = 40;
+  let on = true;
+  try { on = window.localStorage.getItem(STORAGE_KEY) !== "off"; } catch (error) { /* stays on */ }
 
   function layout() {
+    if (!on) return;
     const gutter = Math.max(0, shell.getBoundingClientRect().left);
     // Fill the margin and lap slightly over the panels, short of their text.
     const band = Math.round(Math.min(MAX_BAND, gutter + Math.min(28, gutter * 0.8)));
@@ -177,6 +184,7 @@
 
   function run() {
     cancelAnimationFrame(raf);
+    if (!on) return;
     if (still.matches) {
       for (const s of strips) s.draw(clock); // a single still frame
     } else {
@@ -187,8 +195,23 @@
 
   strips = [new Strip(0), new Strip(1)].filter((s) => s.canvas.isConnected);
   if (!strips.length) return;
-  layout();
-  run();
+
+  function apply() {
+    for (const s of strips) s.canvas.hidden = !on;
+    if (toggle) toggle.setAttribute("aria-pressed", String(on));
+    layout();
+    run();
+  }
+
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      on = !on;
+      try { window.localStorage.setItem(STORAGE_KEY, on ? "on" : "off"); } catch (error) { /* this visit only */ }
+      apply();
+    });
+  }
+  apply();
   window.addEventListener("resize", layout);
   still.addEventListener("change", run);
 })();
