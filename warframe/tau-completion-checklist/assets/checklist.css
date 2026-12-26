@@ -153,9 +153,9 @@ body { isolation: isolate; }
 }
 @media print { .tau-scene { display: none; } }
 
-/* ---------- Black rain (assets/black-rain.js) ---------- */
+/* ---------- Weather: sandstorm left, black rain right (assets/weather.js) ---------- */
 
-.black-rain {
+.weather {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -163,9 +163,9 @@ body { isolation: isolate; }
   z-index: 40; /* over the panels, under the sticky bars and dialogs */
   pointer-events: none;
 }
-.black-rain-left { left: 0; }
-.black-rain-right { right: 0; }
-@media print { .black-rain { display: none; } }
+.weather-left { left: 0; }
+.weather-right { right: 0; }
+@media print { .weather { display: none; } }
 
 /* ---------- Top bar ---------- */
 

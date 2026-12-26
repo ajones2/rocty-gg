@@ -1,29 +1,28 @@
-/* Black rain along the left and right edges of the page.
-   A small WebGL shader on two narrow canvases: several depths of fine,
-   motion-blurred black streaks, with faint light caught on their edges and
-   drifting mist. It sits above the page but never catches clicks.
-   Without WebGL the page simply has no rain and no switch for it.
-   The "Black rain" switch removes it completely; the choice is remembered. */
+/* Weather along the edges of the page: a sandstorm over Perita on the left,
+   black rain over Fornax on the right.
+   Each side is a small WebGL shader on a narrow canvas. They sit above the
+   page but never catch clicks. Without WebGL the page simply has no weather
+   and no switch for it. The "Weather effects" switch removes both sides
+   completely; the choice is remembered. */
 (() => {
   "use strict";
 
   const MAX_BAND = 340; // widest strip, in CSS pixels
+  // Older name, kept so earlier choices still count.
   const STORAGE_KEY = "rocty.tau.blackRain";
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const shell = document.querySelector(".hero");
-  const toggle = document.querySelector("#rainToggle");
+  const toggle = document.querySelector("#weatherToggle");
   if (!shell) return;
 
   const VERT = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
-  const FRAG = `
+  const COMMON = `
     precision highp float;
     uniform vec2 size;     // strip size, CSS pixels
     uniform float dpr;
     uniform float time;
     uniform float offset;  // where this strip sits across the page
     uniform float side;    // 0 = left, 1 = right
-    uniform float mist;    // how much of its own mist the rain needs
-    uniform vec3 tint;     // mist colour
 
     float hash(vec2 p) {
       vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
@@ -40,8 +39,8 @@
       return noise(p) * 0.5 + noise(p * 2.1 + 7.0) * 0.3 + noise(p * 4.3 + 19.0) * 0.2;
     }
 
-    // One depth of rain. x: how black, y: light on the edge of the drop.
-    vec2 rain(vec2 p, float seed, float cell, float len, float speed,
+    // One depth of streaks falling along +y. x: body, y: light on one edge.
+    vec2 streaks(vec2 p, float seed, float cell, float len, float speed,
               float width, float blur, float amount) {
       p.x += p.y * (0.085 + seed * 0.004);
       float col = floor(p.x / cell);
@@ -60,8 +59,9 @@
       float core = 1.0 - smoothstep(w * 0.5 - blur * 0.5, w * 0.5 + blur, abs(x));
       float edge = exp(-pow((x - w * 0.5 - 0.4) / (0.45 + blur * 0.6), 2.0));
       return vec2(core, edge * smoothstep(0.35, 0.95, t)) * along * (0.55 + 0.45 * rnd.y);
-    }
+    }`;
 
+  const RAIN = `
     void main() {
       vec2 p = vec2(gl_FragCoord.x / dpr, size.y - gl_FragCoord.y / dpr);
       float inward = mix(p.x, size.x - p.x, side) / size.x;
@@ -70,17 +70,17 @@
       // Rain arrives in slow gusts that sweep across the strip.
       float gust = 0.72 + 0.28 * noise(vec2(p.x * 0.004 - time * 0.22, time * 0.16 - p.y * 0.0012));
 
-      vec2 far = rain(p, 1.0, 5.0, 46.0, 760.0, 0.8, 0.7, 0.72 * gust)
-               + rain(p + 31.0, 2.0, 7.0, 64.0, 900.0, 0.9, 0.7, 0.66 * gust);
-      vec2 mid = rain(p, 3.0, 11.0, 105.0, 1240.0, 1.2, 0.6, 0.62 * gust)
-               + rain(p + 77.0, 4.0, 17.0, 140.0, 1450.0, 1.5, 0.6, 0.5 * gust);
-      vec2 near = rain(p, 5.0, 38.0, 230.0, 1950.0, 2.2, 0.9, 0.42 * gust)
-                + rain(p, 6.0, 90.0, 380.0, 2500.0, 5.0, 4.0, 0.3 * gust) * 0.55;
+      vec2 far = streaks(p, 1.0, 5.0, 46.0, 760.0, 0.8, 0.7, 0.72 * gust)
+               + streaks(p + 31.0, 2.0, 7.0, 64.0, 900.0, 0.9, 0.7, 0.66 * gust);
+      vec2 mid = streaks(p, 3.0, 11.0, 105.0, 1240.0, 1.2, 0.6, 0.62 * gust)
+               + streaks(p + 77.0, 4.0, 17.0, 140.0, 1450.0, 1.5, 0.6, 0.5 * gust);
+      vec2 near = streaks(p, 5.0, 38.0, 230.0, 1950.0, 2.2, 0.9, 0.42 * gust)
+                + streaks(p, 6.0, 90.0, 380.0, 2500.0, 5.0, 4.0, 0.3 * gust) * 0.55;
 
       // Mist gives the black something to be seen against.
       float drift = fbm(vec2(p.x * 0.006 - time * 0.05, p.y * 0.0035 - time * 0.09));
-      float fog = (0.16 + 0.34 * drift) * mist;
-      vec3 fogColor = tint;
+      float fog = 0.08 + 0.17 * drift;
+      vec3 fogColor = vec3(0.3, 0.5, 0.43);
 
       float black = 1.0 - (1.0 - min(far.x, 1.0) * 0.62) * (1.0 - min(mid.x, 1.0) * 0.86)
                         * (1.0 - min(near.x, 1.0) * 0.95);
@@ -91,6 +91,53 @@
       float fade = 1.0 - smoothstep(0.45, 1.0, inward);
       c += (hash(gl_FragCoord.xy + fract(time) * 91.0) - 0.5) / 255.0;
       gl_FragColor = vec4(max(c, 0.0), clamp(a + glint * 0.3, 0.0, 1.0)) * fade;
+    }`;
+
+  const SAND = `
+    void main() {
+      vec2 p = vec2(gl_FragCoord.x / dpr, size.y - gl_FragCoord.y / dpr);
+      float inward = mix(p.x, size.x - p.x, side) / size.x;
+      float low = p.y / size.y;
+      p.x += offset;
+
+      // Walls of dust roll past, thickening and thinning.
+      float gust = noise(vec2(p.x * 0.0016 - time * 0.42, p.y * 0.0011 + time * 0.07));
+
+      // Billows: noise bent by slower noise, dragged along by the wind.
+      vec2 q = vec2(p.x * 0.0042 - time * 1.15, p.y * 0.0075 + p.x * 0.0012);
+      vec2 bend = vec2(fbm(q * 0.7 + time * 0.12), fbm(q * 0.7 + 31.0 - time * 0.15));
+      float cloud = fbm(q + bend * 1.9);
+      float wisps = fbm(vec2(p.x * 0.007 - time * 3.1, p.y * 0.034 + bend.y * 3.2));
+      float dust = smoothstep(0.22, 0.85, cloud * 0.72 + wisps * 0.36 + (gust - 0.5) * 0.45);
+      dust = clamp(dust * (0.62 + 0.38 * low) + 0.08, 0.0, 0.72);
+
+      vec3 shade = mix(vec3(0.22, 0.15, 0.08), vec3(0.64, 0.49, 0.29),
+                       smoothstep(0.25, 0.75, cloud * 0.6 + bend.x * 0.5));
+      shade = mix(shade, vec3(0.76, 0.61, 0.39), 0.35 * smoothstep(0.5, 0.8, wisps));
+
+      // Grains: the same streaks as the rain, turned on their side.
+      vec2 g = vec2(p.y - p.x * 0.20 + 16.0 * bend.x, p.x);
+      float amount = 0.25 + 0.55 * gust;
+      float fine = streaks(g, 11.0, 4.0, 14.0, 620.0, 0.7, 0.6, amount).x
+                 + streaks(g + 53.0, 12.0, 6.0, 24.0, 880.0, 0.9, 0.6, amount).x;
+      float big = streaks(g + 19.0, 13.0, 15.0, 46.0, 1250.0, 1.2, 0.7, amount * 0.8).x
+                + streaks(g + 87.0, 14.0, 46.0, 110.0, 1800.0, 2.0, 1.6, amount * 0.6).x * 0.6;
+      float dark = streaks(g + 131.0, 15.0, 19.0, 26.0, 1050.0, 1.3, 0.6, amount * 0.6).x;
+
+      float light = clamp(fine * 0.42 + big * 0.55, 0.0, 0.8);
+      dark = min(dark, 1.0) * 0.6;
+      vec3 c = shade * dust;
+      float a = dust;
+      c = mix(c, vec3(0.13, 0.08, 0.04), dark);
+      a = mix(a, 1.0, dark);
+      c = mix(c, vec3(0.97, 0.84, 0.60), light);
+      a = mix(a, 1.0, light);
+
+      // In narrow margins, clear the dust before it reaches the text.
+      float reach = smoothstep(60.0, 200.0, size.x);
+      float fade = 1.0 - smoothstep(mix(0.2, 0.42, reach), mix(0.68, 1.0, reach), inward);
+      c += (hash(gl_FragCoord.xy + fract(time) * 91.0) - 0.5) / 255.0;
+      gl_FragColor = vec4(max(c, 0.0), a) * fade;
     }`;
 
   function compile(gl, type, source) {
@@ -104,7 +151,7 @@
     constructor(side) {
       this.side = side;
       this.canvas = document.createElement("canvas");
-      this.canvas.className = `black-rain black-rain-${side ? "right" : "left"}`;
+      this.canvas.className = `weather weather-${side ? "right" : "left"}`;
       this.canvas.setAttribute("aria-hidden", "true");
       this.canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
       this.canvas.addEventListener("webglcontextrestored", () => { this.setup(); layout(); });
@@ -118,7 +165,7 @@
       if (!gl) return false;
       const program = gl.createProgram();
       gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
-      gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, COMMON + (this.side ? RAIN : SAND)));
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
       gl.useProgram(program);
@@ -128,7 +175,7 @@
       gl.enableVertexAttribArray(at);
       gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
       this.at = {};
-      for (const n of ["size", "dpr", "time", "offset", "side", "mist", "tint"]) this.at[n] = gl.getUniformLocation(program, n);
+      for (const n of ["size", "dpr", "time", "offset", "side"]) this.at[n] = gl.getUniformLocation(program, n);
       return true;
     }
 
@@ -143,10 +190,6 @@
       gl.uniform1f(at.dpr, dpr);
       gl.uniform1f(at.offset, this.side ? window.innerWidth - w : 0);
       gl.uniform1f(at.side, this.side);
-      // Over the Perita and Fornax backdrop: lighter mist in each place's colour.
-      const scene = document.querySelector(".tau-scene:not([hidden])");
-      gl.uniform1f(at.mist, scene ? 0.5 : 1);
-      gl.uniform3fv(at.tint, !scene ? [0.35, 0.47, 0.51] : this.side ? [0.3, 0.5, 0.43] : [0.6, 0.5, 0.34]);
     }
 
     draw(time) {
